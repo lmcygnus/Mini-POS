@@ -1,0 +1,21 @@
+# Archivos de compilación
+/build
+/app/build
+
+# Configuración de IDE
+.idea/
+*.iml
+
+# Archivos de Gradle
+.gradle/
+gradle-app.setting
+
+# Archivos locales
+local.properties
+
+# Archivos de sistema
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
