@@ -2,7 +2,7 @@ plugins {
 	alias(libs.plugins.android.application)
 	alias(libs.plugins.kotlin.android)
 	alias(libs.plugins.kotlin.compose)
-	id("kotlin-kapt")
+	alias(libs.plugins.ksp)
 	id("com.google.dagger.hilt.android")
 }
 
@@ -56,8 +56,15 @@ dependencies {
 	implementation(libs.hilt.android)
 	implementation(libs.room.common.jvm)
 	implementation(libs.room.runtime.android)
-	kapt(libs.hilt.compiler)
+	ksp(libs.hilt.compiler)
 	implementation(libs.hilt.navigation.compose)
+	
+	
+	val room_version = "2.6.1" // Use the latest version
+	implementation(libs.room.runtime)
+	implementation(libs.room.ktx)
+	ksp("androidx.room:room-compiler:$room_version")
+	
 	
 	// Test dependencies
 	testImplementation(libs.junit)
@@ -71,7 +78,4 @@ dependencies {
 	debugImplementation(libs.compose.ui.test.manifest)
 }
 
-kapt {
-	correctErrorTypes = true
-}
 

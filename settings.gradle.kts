@@ -1,5 +1,6 @@
 pluginManagement {
 	repositories {
+		gradlePluginPortal()
 		google {
 			content {
 				includeGroupByRegex("com\\.android.*")
@@ -8,7 +9,6 @@ pluginManagement {
 			}
 		}
 		mavenCentral()
-		gradlePluginPortal()
 	}
 }
 dependencyResolutionManagement {
@@ -21,4 +21,3 @@ dependencyResolutionManagement {
 
 rootProject.name = "Mini POS"
 include(":app")
- 
