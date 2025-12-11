@@ -9,7 +9,7 @@ import androidx.room.PrimaryKey
 data class Transaccion(
 	@PrimaryKey(autoGenerate = true)
 	val id: Int = 0,
-	val cantidad: Double,
+	val monto: Int,
 	val nroTarjeta: String,
 	val fecha: Long // guardar la fecha en epoch
 )
