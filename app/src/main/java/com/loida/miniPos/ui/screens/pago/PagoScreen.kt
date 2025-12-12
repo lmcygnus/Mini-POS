@@ -26,11 +26,14 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
+
+// Creado por Loida el 10/12/2025
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -38,6 +41,8 @@ fun PagoScreen(viewModel: PagoViewModel = hiltViewModel()) {
     var amount by remember { mutableStateOf("") }
     val snackbarHostState = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
+    val keyboardController =
+        LocalSoftwareKeyboardController.current // Obtener el controlador del teclado
     
     LaunchedEffect(key1 = true) {
         viewModel.paymentEvent.collectLatest { event ->
@@ -51,7 +56,7 @@ fun PagoScreen(viewModel: PagoViewModel = hiltViewModel()) {
             }
         }
     }
-
+    
     Scaffold(
         modifier = Modifier.fillMaxSize(),
         contentWindowInsets = WindowInsets.systemBars,
@@ -70,11 +75,12 @@ fun PagoScreen(viewModel: PagoViewModel = hiltViewModel()) {
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth()
             )
-
+            
             Spacer(modifier = Modifier.height(16.dp))
-
+            
             Button(
                 onClick = {
+                    keyboardController?.hide() // Ocultar el teclado
                     viewModel.processPayment(amount)
                     amount = "" // Limpiar el campo
                 },
